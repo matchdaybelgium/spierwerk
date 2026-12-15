@@ -1,0 +1,118 @@
+/* DESIGN – kleuren, letters en de indeling van de app.
+   Wil je een andere accentkleur? Pas dan --accent, --accent-tekst en --accent-zacht aan. */
+:root {
+  --bg: #101215;
+  --vlak: #191c21;
+  --vlak-2: #23272e;
+  --vlak-3: #2d323b;
+  --lijn: #31363f;
+  --tekst: #f2f4f7;
+  --zacht: #a7afbc;
+  --accent: #ff6a1f;
+  --op-accent: #1a0d05;
+  --accent-tekst: #ff925a;
+  --accent-zacht: rgba(255, 106, 31, .15);
+  --fout: #ff8d8d;
+  --schaduw: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .22);
+  --huid: #2a2f37;
+  --huid-lijn: #444b57;
+  --spier: #4b5361;
+  --spier-hover: #a65a34;
+  --spier-groep: #74492f;
+  --haar: #14171b;
+  --m-eiwit: #e8622a;
+  --m-koolhydraten: #3987e5;
+  --m-vet: #199e70;
+  --rond: 18px;
+  --rond-s: 11px;
+  --kop: 'Barlow Condensed', 'Arial Narrow', Inter, system-ui, sans-serif;
+  --zijbalk: 248px;
+  color-scheme: dark;
+}
+[data-thema="licht"] {
+  --bg: #f3f4f6;
+  --vlak: #ffffff;
+  --vlak-2: #eef0f3;
+  --vlak-3: #e0e3e8;
+  --lijn: #d9dde3;
+  --tekst: #16191d;
+  --zacht: #565f6d;
+  --accent-tekst: #b23f05;
+  --accent-zacht: rgba(255, 106, 31, .13);
+  --fout: #b3261e;
+  --schaduw: 0 1px 2px rgba(20, 25, 35, .06), 0 10px 28px rgba(20, 25, 35, .07);
+  --huid: #dfe3e9;
+  --huid-lijn: #b9c0cb;
+  --spier: #b3bbc7;
+  --spier-hover: #ffa473;
+  --spier-groep: #f3c3a6;
+  --haar: #5a6270;
+  --m-eiwit: #e8622a;
+  --m-koolhydraten: #2a78d6;
+  --m-vet: #14885f;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--tekst); font: 400 16px/1.55 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; transition: background-color .25s; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2 { font-family: var(--kop); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 2.9rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+small { font-size: .8125rem; color: var(--zacht); font-weight: 400; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: .4; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus, h2:focus, .paneel:focus { outline: none; }
+[hidden] { display: none !important; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.zacht { color: var(--zacht); font-size: .925rem; }
+.sprite { position: absolute; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 50; background: var(--accent); color: var(--op-accent); padding: 10px 16px; border-radius: var(--rond-s); font-weight: 600; }
+.skip:focus { top: 12px; }
+.onzichtbaar { position: fixed; opacity: 0; pointer-events: none; }
+#print { display: none; }
+
+/* Indeling: gsm eerst */
+main { padding: 8px 16px calc(104px + env(safe-area-inset-bottom)); max-width: 1360px; margin: 0 auto; }
+.timer-aan main { padding-bottom: calc(180px + env(safe-area-inset-bottom)); }
+.zijbalk { display: none; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.6rem/1 var(--kop); }
+.logo svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; }
+.topbalk { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--bg); }
+.topbalk .thema-knop { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--rond-s); color: var(--zacht); }
+.topbalk .thema-knop span { display: none; }
+.onderbalk { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--vlak); border-top: 1px solid var(--lijn); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+.onderbalk a, .onderbalk button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; min-height: 52px; border-radius: var(--rond-s); font-size: .72rem; font-weight: 500; color: var(--zacht); text-align: center; transition: color .15s; }
+.onderbalk .ic { width: 23px; height: 23px; }
+.onderbalk [aria-current], .onderbalk .aan { color: var(--accent-tekst); }
+
+.pagina { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.pagina.in { animation: in .28s ease-out; }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (min-width: 1000px) {
+  html { scroll-padding-top: 24px; }
+  .app { display: grid; grid-template-columns: var(--zijbalk) minmax(0, 1fr); }
+  .topbalk, .onderbalk { display: none; }
+  .zijbalk { display: flex; flex-direction: column; gap: 28px; position: sticky; top: 0; height: 100vh; padding: 26px 16px 20px; background: var(--vlak); border-right: 1px solid var(--lijn); overflow-y: auto; }
+  .zijbalk .logo { padding: 0 10px; }
+  .zijbalk nav { display: grid; gap: 4px; }
+  .zijbalk nav a, .zijbalk .thema-knop { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: var(--rond-s); font-size: .94rem; font-weight: 500; color: var(--zacht); transition: background-color .15s, color .15s; }
+  .zijbalk nav a:hover, .zijbalk .thema-knop:hover { background: var(--vlak-2); color: var(--tekst); }
+  .zijbalk nav a[aria-current] { background: var(--accent); color: var(--op-accent); font-weight: 600; }
+  .zijbalk .thema-knop { margin-top: auto; }
+  main { padding: 34px 36px 60px; width: 100%; }
+  .timer-aan main { padding-bottom: 130px; }
+  .pagina { gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
