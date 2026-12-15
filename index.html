@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl-BE" data-thema="donker">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spierwerk</title>
+  <meta name="description" content="Maak je trainingsschema, ontdek oefeningen per spier, bereken je voeding en volg je voortgang. Gratis en zonder account.">
+  <meta name="theme-color" content="#101215">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script>
+    /* Zet het thema voor de pagina getekend wordt, zodat er geen flits is */
+    try { if (JSON.parse(localStorage.getItem('spierwerk.v1')).thema === 'licht') document.documentElement.dataset.thema = 'licht'; } catch (e) { /* eerste bezoek */ }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Naar de inhoud</a>
+  <div id="sprite"></div>
+  <div class="app">
+    <aside class="zijbalk">
+      <a class="logo" href="#/home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16h28M8 8v16M13 11v10M24 8v16M19 11v10"/></svg>Spierwerk</a>
+      <nav id="zijbalk-links" aria-label="Hoofdmenu"></nav>
+      <button type="button" class="thema-knop" data-thema-knop></button>
+    </aside>
+    <header class="topbalk">
+      <a class="logo" href="#/home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16h28M8 8v16M13 11v10M24 8v16M19 11v10"/></svg>Spierwerk</a>
+      <button type="button" class="thema-knop" data-thema-knop></button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <nav class="onderbalk" id="onderbalk" aria-label="Snelmenu"></nav>
+  </div>
+  <div id="timer" aria-label="Rusttimer"></div>
+  <div id="toast" popover="manual" role="status"></div>
+  <div id="print" aria-hidden="true"></div>
+  <noscript>Spierwerk heeft JavaScript nodig om te werken.</noscript>
+
+  <!-- Data -->
+  <script src="js/data/muscles.js"></script>
+  <script src="js/data/exercises.js"></script>
+  <script src="js/data/media.js"></script>
+  <script src="js/data/foods.js"></script>
+  <script src="js/data/program.js"></script>
+  <!-- Logica -->
+  <script src="js/logic/store.js"></script>
+  <script src="js/logic/generator.js"></script>
+  <script src="js/logic/nutrition.js"></script>
+  <script src="js/logic/progress.js"></script>
+  <!-- Onderdelen -->
+  <script src="js/ui/ui.js"></script>
+  <script src="js/ui/body.js"></script>
+  <script src="js/ui/timer.js"></script>
+  <script src="js/ui/exercise-ui.js"></script>
+  <!-- Pagina's -->
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/planning.js"></script>
+  <script src="js/pages/auto.js"></script>
+  <script src="js/pages/map.js"></script>
+  <script src="js/pages/nutrition.js"></script>
+  <script src="js/pages/progress.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
